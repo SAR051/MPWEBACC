@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MP Accounts | بكات مينكرافت آمنة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #a855f7;
+  --purple-dark: #7c3aed;
+  --pink: #ec4899;
+  --pink-light: #f472b6;
+  --bg: #07040f;
+  --card: #110a1e;
+  --border: rgba(168, 85, 247, 0.15);
+  --text: #f0e8ff;
+  --muted: #7a5e9a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Tajawal', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--purple);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%) rotate(45deg);
+  transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: screen;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(168, 85, 247, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.15;
+  z-index: 0;
+  animation: blobFloat 9s ease-in-out infinite;
+}
+.blob1 { width: 650px; height: 650px; background: var(--purple); top: -200px; right: -200px; }
+.blob2 { width: 450px; height: 450px; background: var(--pink); bottom: -100px; left: -100px; animation-delay: 4.5s; }
+
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(30px, 25px); }
+}
+
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(7, 4, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.logo span { color: var(--text); }
+
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; letter-spacing: 1px; transition: color 0.3s; }
+.nav-links a:hover { color: var(--pink); }
+
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 60px 60px;
+}
+
+.hero-content { max-width: 700px; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid var(--border);
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: var(--purple);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+  animation: fadeUp 0.6s ease both;
+}
+.tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--pink);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.8); }
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+h1 .highlight {
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  display: inline-block;
+}
+
+h1 .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+  border-radius: 2px;
+  transform: scaleX(0);
+  animation: underlineAnim 0.6s 0.8s ease forwards;
+}
+
+@keyframes underlineAnim { to { transform: scaleX(1); } }
+
+.hero-desc {
+  font-size: 1.15rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 50px;
+  max-width: 520px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.btn-group {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  border-radius: 6px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: none;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple-dark), var(--pink));
+  color: #fff;
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.35);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 55px rgba(236, 72, 153, 0.45); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--pink); color: var(--pink-light); transform: translateY(-3px); }
+
+.stats {
+  display: flex;
+  gap: 50px;
+  margin-top: 60px;
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+
+.stat-num {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+section {
+  position: relative;
+  z-index: 1;
+  padding: 100px 60px;
+}
+
+.section-tag { font-size: 0.75rem; letter-spacing: 3px; color: var(--pink); text-transform: uppercase; margin-bottom: 16px; }
+.section-title { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; margin-bottom: 60px; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.feature-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.feature-card:hover { border-color: rgba(168, 85, 247, 0.3); transform: translateY(-5px); box-shadow: 0 20px 60px rgba(168, 85, 247, 0.1); }
+.feature-card:hover::before { transform: scaleX(1); }
+
+.feature-icon { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+.feature-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+.feature-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.step { background: var(--card); padding: 40px 32px; text-align: center; transition: background 0.3s; }
+.step:hover { background: rgba(168, 85, 247, 0.05); }
+
+.step-num {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(168,85,247,0.25), rgba(236,72,153,0.25));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.step-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+.step-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+.servers-list { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.server-badge {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.3s, background 0.3s, color 0.3s;
+}
+.server-badge:hover { border-color: var(--pink); background: rgba(236, 72, 153, 0.06); color: var(--pink-light); }
+.server-badge span { color: var(--purple); }
+
+.cta-section {
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin: 0 60px 100px;
+  padding: 80px 40px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.07) 0%, transparent 70%);
+}
+.cta-title { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; margin-bottom: 16px; }
+.cta-desc { color: var(--muted); font-size: 1.05rem; margin-bottom: 40px; }
+.social-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+
+.divider { height: 1px; background: var(--border); margin: 0 60px; position: relative; z-index: 1; }
+
+footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  padding: 30px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.footer-link { color: var(--muted); text-decoration: none; transition: color 0.3s; }
+.footer-link:hover { color: var(--pink); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  section { padding: 60px 24px; }
+  .stats { gap: 30px; flex-wrap: wrap; }
+  .cta-section { margin: 0 24px 60px; padding: 60px 24px; }
+  .divider { margin: 0 24px; }
+  footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <div class="logo">MP<span>Accounts</span></div>
+  <ul class="nav-links">
+    <li><a href="#features">المميزات</a></li>
+    <li><a href="#how">كيف يعمل</a></li>
+    <li><a href="#servers">السيرفرات</a></li>
+    <li><a href="https://discord.gg/vqFCkMHVBA" target="_blank">ديسكورد</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="tag">🔐 بكات آمنة 100%</div>
+    <h1>بكات مينكرافت<br><span class="highlight">مضمونة وآمنة</span></h1>
+    <p class="hero-desc">نوفر لك بكات مينكرافت آمنة وجاهزة للاستخدام الفوري على أي سيرفر. نحن نضمن لك أفضل تجربة لعب دون أي مخاطر.</p>
+    <div class="btn-group">
+      <a href="https://discord.gg/vqFCkMHVBA" target="_blank" class="btn btn-primary">💬 انضم للديسكورد</a>
+      <a href="https://www.tiktok.com/@_gkjh" target="_blank" class="btn btn-secondary">🎵 تيك توك</a>
+    </div>
+    <div class="stats">
+      <div><div class="stat-num">100%</div><div class="stat-label">أمان مضمون</div></div>
+      <div><div class="stat-num">24/7</div><div class="stat-label">دعم فوري</div></div>
+      <div><div class="stat-num">∞</div><div class="stat-label">سيرفرات متوافقة</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<section id="features">
+  <div class="section-tag">// المميزات</div>
+  <div class="section-title">ليش تختار بكاتنا؟</div>
+  <div class="features-grid">
+    <div class="feature-card"><span class="feature-icon">🛡️</span><div class="feature-title">أمان عالي</div><div class="feature-desc">كل الأكاونتات محمية وآمنة. تضمن لك حماية كاملة بدون أي مشاكل مع السيرفرات.</div></div>
+    <div class="feature-card"><span class="feature-icon">⚡</span><div class="feature-title">تسليم فوري</div><div class="feature-desc">استلم أكاونتك في ثواني بعد التواصل معنا. ما في انتظار طويل.</div></div>
+    <div class="feature-card"><span class="feature-icon">🎮</span><div class="feature-title">متوافق مع كل السيرفرات</div><div class="feature-desc">بكاتنا تشتغل على جميع سيرفرات مينكرافت العربية والعالمية بدون أي مشاكل.</div></div>
+    <div class="feature-card"><span class="feature-icon">💎</span><div class="feature-title">جودة مضمونة</div><div class="feature-desc">نضمن لك أفضل جودة في كل أكاونت. أو نعيد لك الأكاونت.</div></div>
+    <div class="feature-card"><span class="feature-icon">🤝</span><div class="feature-title">دعم مستمر</div><div class="feature-desc">فريقنا متاح في الديسكورد للرد على استفساراتك وحل أي مشكلة.</div></div>
+    <div class="feature-card"><span class="feature-icon">🔄</span><div class="feature-title">استبدال مجاني</div><div class="feature-desc">في حال وجود أي مشكلة مع الأكاونت، نستبدله لك فوراً بدون أي تكاليف إضافية.</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="how">
+  <div class="section-tag">// كيف يعمل</div>
+  <div class="section-title">خطوات بسيطة 🎯</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><div class="step-title">انضم للديسكورد</div><div class="step-desc">اضغط على لينك ديسكورد وانضم للسيرفر حقنا</div></div>
+    <div class="step"><div class="step-num">02</div><div class="step-title">تواصل معنا</div><div class="step-desc">افتح تذكرة أو تواصل مع الإدارة وأخبرنا باحتياجاتك</div></div>
+    <div class="step"><div class="step-num">03</div><div class="step-title">اختر الباقة</div><div class="step-desc">نقترح عليك الأكاونت المناسب لك بحسب السيرفر اللي تبيه</div></div>
+    <div class="step"><div class="step-num">04</div><div class="step-title">استلم وإلعب</div><div class="step-desc">استلم أكاونتك وانطلق في مغامرتك 🎮</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="servers">
+  <div class="section-tag">// السيرفرات</div>
+  <div class="section-title">متوافق مع أبرز السيرفرات</div>
+  <div class="servers-list">
+    <div class="server-badge"><span>⛏</span> سيرفرات الجيلبريك</div>
+    <div class="server-badge"><span>⚔️</span> سيرفرات الحرب</div>
+    <div class="server-badge"><span>🏰</span> سيرفرات البقاء</div>
+    <div class="server-badge"><span>🌍</span> سيرفرات الفاكشن</div>
+    <div class="server-badge"><span>🎯</span> سيرفرات PvP</div>
+    <div class="server-badge"><span>🏗️</span> سيرفرات البناء</div>
+    <div class="server-badge"><span>🎮</span> سيرفرات ميني جيمز</div>
+    <div class="server-badge"><span>🌐</span> وأكثر...</div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <div class="cta-title">جاهز تبدأ؟ 🚀</div>
+  <p class="cta-desc">انضم لديسكورد حقنا وتابعنا على تيك توك لأحدث العروض</p>
+  <div class="social-links">
+    <a href="https://discord.gg/vqFCkMHVBA" target="_blank" class="btn btn-primary">💬 ديسكورد — discord.gg/vqFCkMHVBA</a>
+    <a href="https://www.tiktok.com/@_gkjh" target="_blank" class="btn btn-secondary">🎵 تيك توك — @_gkjh</a>
+  </div>
+</div>
+
+<footer>
+  <div class="logo" style="font-size:1.2rem;">MP<span>Accounts</span></div>
+  <div>بكات مينكرافت آمنة ومضمونة © 2025</div>
+  <div style="display:flex;gap:16px;">
+    <a href="https://discord.gg/vqFCkMHVBA" target="_blank" class="footer-link">ديسكورد</a>
+    <a href="https://www.tiktok.com/@_gkjh" target="_blank" class="footer-link">تيك توك</a>
+  </div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, .feature-card, .step, .server-badge').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px'; cursor.style.height = '20px';
+      cursor.style.background = 'transparent';
+      cursor.style.border = '2px solid var(--pink)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px'; cursor.style.height = '12px';
+      cursor.style.background = 'var(--purple)';
+      cursor.style.border = 'none';
+    });
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.animation = 'fadeUp 0.5s ease both'; observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.feature-card, .step, .server-badge').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.animationDelay = (i * 0.08) + 's';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
